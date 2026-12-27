@@ -1,0 +1,11 @@
+import {mkdir,copyFile,cp,writeFile,readFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {bundled} from '../lib/server.mjs';
+const live=process.argv[2]==='--live';
+const dist=resolve(live?'cloud/.build/assets':process.argv[2]||'dist');
+await mkdir(dist+'/lib',{recursive:true});
+for(const name of ['icons','study','view','workbook','controller','static','remote','admin'])await writeFile(dist+'/lib/'+name+'.js',(await readFile('lib/'+name+'.mjs','utf8')).replaceAll('.mjs\'','.js\''));
+await cp('public',dist,{recursive:true});
+if(!live)await writeFile(dist+'/course.json',await bundled());
+await copyFile('app/study.css',dist+'/study.css');
+await writeFile(dist+'/index.html','<!doctype html><html lang="en"><head><meta charset="utf-8">'+(live?'<meta name="karani-live" content="1">':'')+'<title>Karani · Study dashboard</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><link rel="icon" href="/art/logo.svg"><link rel="stylesheet" href="/study.css"></head><body><div id="study">Loading your course…</div><script type="module" src="/lib/static.js"></script></body></html>');

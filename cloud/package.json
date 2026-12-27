@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "deploy:editor": "wrangler deploy --config editor.jsonc",
+    "deploy:study": "wrangler deploy --config wrangler.jsonc",
+    "check": "wrangler deploy --config editor.jsonc --dry-run && wrangler deploy --config wrangler.jsonc --dry-run"
+  },
+  "dependencies": {"jose": "^6.0.0"},
+  "devDependencies": {"wrangler":"^4.40.0"}
+}

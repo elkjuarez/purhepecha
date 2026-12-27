@@ -1,0 +1,9 @@
+{
+  "name":"karani",
+  "main":"worker.mjs",
+  "compatibility_date":"2025-09-01",
+  "workers_dev":true,
+  "preview_urls":false,
+  "assets":{"directory":"./.build/assets","binding":"ASSETS","run_worker_first":["/api/*"]},
+  "services":[{"binding":"EDITOR","service":"karani-editor"}]
+}

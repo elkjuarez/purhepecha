@@ -1,0 +1,11 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {readWorkbook,course,allAudio} from '../lib/workbook.mjs';
+import {latest,mapFile} from '../lib/server.mjs';
+const path=process.argv[2]||await latest('data');
+if(!path)throw Error('Put the workbook in data/ or supply a path after npm run import --');
+const map=await mapFile();
+const book=await readWorkbook(await readFile(path));
+const built={map,...course(book,map)};
+await writeFile('data/course.json',JSON.stringify(built));
+await writeFile('data/Purhepecha_audio.tsv',allAudio(book));
+console.log(built.counts,built.cards.length,'eligible,',built.cards.filter(c=>!c.reverse).length,'reverse prompts held.');
